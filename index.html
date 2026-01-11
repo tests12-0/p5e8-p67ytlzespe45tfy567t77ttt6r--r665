@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ქართული ტექსტის გახმოვანება</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>ჩაწერეთ ტექსტი</h2>
+        <input type="text" id="textInput" placeholder="მაგ: გამარჯობა, როგორ ხარ?">
+
+        <br>
+        <button onclick="speak()">თქვი</button>
+    </div>
+
+    <script>
+        function speak() {
+            const text = document.getElementById('textInput').value;
+            if (text.trim() === "") {
+                alert("გთხოვთ, ჩაწეროთ რამე!");
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+
+            // ენა დავაყენოთ ქართულზე
+            utterance.lang = 'ka-GE';
+
+            // ხმის სიჩქარე და ტონი (სურვილისამებრ)
+            utterance.rate = 1;
+            utterance.pitch = 1;
+
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+
+</body>
+
+</html>
